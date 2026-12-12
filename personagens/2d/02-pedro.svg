@@ -28,33 +28,5 @@
   <g transform="rotate(-28 318 520)"><rect x="310" y="430" width="16" height="96" rx="6" fill="#B9C0C8" stroke="#26262B" stroke-width="4"/><path d="M300,404 Q318,390 336,404 L330,434 L306,434 Z M312,404 L324,404 L324,418 L312,418 Z" fill="#B9C0C8" fill-rule="evenodd" stroke="#26262B" stroke-width="4"/></g>
   <circle cx="318" cy="520" r="21" fill="#C48A62" stroke="#26262B" stroke-width="4"/>
   <ellipse cx="88" cy="500" rx="9" ry="4" fill="#2B2B2B" opacity=".35"/>
-  <ellipse cx="130" cy="202" rx="14" ry="20" fill="#C48A62" stroke="#26262B" stroke-width="4"/>
-  <ellipse cx="270" cy="202" rx="14" ry="20" fill="#C48A62" stroke="#26262B" stroke-width="4"/>
-  <ellipse cx="200" cy="190" rx="70" ry="90" fill="#C48A62" stroke="#26262B" stroke-width="4"/>
-  <clipPath id="pedro-mandibula"><ellipse cx="200" cy="190" rx="68" ry="88"/></clipPath><path d="M143.7,232.5 A65,85 0 0 0 256.3,232.5" fill="none" stroke="#1E1612" stroke-width="9" stroke-linecap="round" clip-path="url(#pedro-mandibula)" opacity="0.9"/>
-  <clipPath id="pedro-queixo"><ellipse cx="200" cy="190" rx="68" ry="88"/></clipPath><path d="M184,290 L186,270 Q200,276 214,270 L216,290 Z" fill="#1E1612" clip-path="url(#pedro-queixo)"/>
-  <path d="M198,214 Q188,236 200,238 Q210,238 208,230" stroke="#26262B" stroke-width="3" fill="none" stroke-linecap="round"/>
-  <path d="M170,254 Q200,292 230,254 Q200,262 170,254 Z" fill="#7A2626" stroke="#26262B" stroke-width="4" stroke-linejoin="round" />
-  <path d="M175,257 Q200,264 225,257 L222,265 Q200,271 178,265 Z" fill="#FFFFFF"/>
-  <ellipse cx="154" cy="234" rx="13" ry="7" fill="#D98068" opacity=".45"/>
-  <ellipse cx="246" cy="234" rx="13" ry="7" fill="#D98068" opacity=".45"/>
-  <path d="M172,252 Q200,242 228,252" stroke="#1E1612" stroke-width="5" opacity=".75" fill="none" stroke-linecap="round"/>
-  <ellipse cx="170" cy="202" rx="12" ry="8" fill="#FFFFFF" stroke="#26262B" stroke-width="3"/>
-  <circle cx="170" cy="202" r="6.5" fill="#2E1B10"/>
-  <circle cx="170" cy="202" r="3" fill="#111"/>
-  <path d="M157,208 Q170,203 183,208 L183,212 L157,212 Z" fill="#C48A62"/>
-  <path d="M157,208 Q170,203 183,208" stroke="#26262B" stroke-width="2.5" fill="none"/>
-  <circle cx="172.5" cy="200" r="2" fill="#FFFFFF"/>
-  <ellipse cx="230" cy="202" rx="12" ry="8" fill="#FFFFFF" stroke="#26262B" stroke-width="3"/>
-  <circle cx="230" cy="202" r="6.5" fill="#2E1B10"/>
-  <circle cx="230" cy="202" r="3" fill="#111"/>
-  <path d="M217,208 Q230,203 243,208 L243,212 L217,212 Z" fill="#C48A62"/>
-  <path d="M217,208 Q230,203 243,208" stroke="#26262B" stroke-width="2.5" fill="none"/>
-  <circle cx="232.5" cy="200" r="2" fill="#FFFFFF"/>
-  <path d="M186,182 Q170.0,174 154,182.0" stroke="#1E1612" stroke-width="6" stroke-linecap="round" fill="none"/>
-  <path d="M214,182 Q230.0,174 246,182.0" stroke="#1E1612" stroke-width="6" stroke-linecap="round" fill="none"/>
-  <path d="M130,186 Q126,140 144,116 L142,186 Z" fill="#3A2C24"/>
-  <path d="M270,186 Q274,140 256,116 L258,186 Z" fill="#3A2C24"/>
-  <path d="M132,160 Q122,96 164,78 Q204,62 244,72 Q276,86 270,160 L262,160 Q256,118 236,110 Q206,104 180,114 Q152,124 140,160 Z" fill="#1E1612" stroke="#26262B" stroke-width="4" stroke-linejoin="round" />
-  <path d="M150,112 Q166,84 204,76 M176,112 Q192,88 230,80 M206,110 Q222,92 252,92" stroke="#43352C" stroke-width="3" fill="none" stroke-linecap="round"/>
+  <g transform="translate(200 268) scale(.85) translate(-200 -268)"><ellipse cx="130" cy="202" rx="14" ry="20" fill="#C48A62" stroke="#26262B" stroke-width="4"/><ellipse cx="270" cy="202" rx="14" ry="20" fill="#C48A62" stroke="#26262B" stroke-width="4"/><ellipse cx="200" cy="190" rx="70" ry="90" fill="#C48A62" stroke="#26262B" stroke-width="4"/><clipPath id="pedro-mandibula"><ellipse cx="200" cy="190" rx="68" ry="88"/></clipPath><path d="M143.7,232.5 A65,85 0 0 0 256.3,232.5" fill="none" stroke="#1E1612" stroke-width="9" stroke-linecap="round" clip-path="url(#pedro-mandibula)" opacity="0.9"/><clipPath id="pedro-queixo"><ellipse cx="200" cy="190" rx="68" ry="88"/></clipPath><path d="M184,290 L186,270 Q200,276 214,270 L216,290 Z" fill="#1E1612" clip-path="url(#pedro-queixo)"/><path d="M198,214 Q188,236 200,238 Q210,238 208,230" stroke="#26262B" stroke-width="3" fill="none" stroke-linecap="round"/><path d="M170,254 Q200,292 230,254 Q200,262 170,254 Z" fill="#7A2626" stroke="#26262B" stroke-width="4" stroke-linejoin="round" /><path d="M175,257 Q200,264 225,257 L222,265 Q200,271 178,265 Z" fill="#FFFFFF"/><ellipse cx="154" cy="234" rx="13" ry="7" fill="#D98068" opacity=".45"/><ellipse cx="246" cy="234" rx="13" ry="7" fill="#D98068" opacity=".45"/><path d="M172,252 Q200,242 228,252" stroke="#1E1612" stroke-width="5" opacity=".75" fill="none" stroke-linecap="round"/><ellipse cx="170" cy="202" rx="12" ry="8" fill="#FFFFFF" stroke="#26262B" stroke-width="3"/><circle cx="170" cy="202" r="6.5" fill="#2E1B10"/><circle cx="170" cy="202" r="3" fill="#111"/><path d="M157,208 Q170,203 183,208 L183,212 L157,212 Z" fill="#C48A62"/><path d="M157,208 Q170,203 183,208" stroke="#26262B" stroke-width="2.5" fill="none"/><circle cx="172.5" cy="200" r="2" fill="#FFFFFF"/><ellipse cx="230" cy="202" rx="12" ry="8" fill="#FFFFFF" stroke="#26262B" stroke-width="3"/><circle cx="230" cy="202" r="6.5" fill="#2E1B10"/><circle cx="230" cy="202" r="3" fill="#111"/><path d="M217,208 Q230,203 243,208 L243,212 L217,212 Z" fill="#C48A62"/><path d="M217,208 Q230,203 243,208" stroke="#26262B" stroke-width="2.5" fill="none"/><circle cx="232.5" cy="200" r="2" fill="#FFFFFF"/><path d="M186,182 Q170.0,174 154,182.0" stroke="#1E1612" stroke-width="6" stroke-linecap="round" fill="none"/><path d="M214,182 Q230.0,174 246,182.0" stroke="#1E1612" stroke-width="6" stroke-linecap="round" fill="none"/><path d="M130,186 Q126,140 144,116 L142,186 Z" fill="#3A2C24"/><path d="M270,186 Q274,140 256,116 L258,186 Z" fill="#3A2C24"/><path d="M132,160 Q122,96 164,78 Q204,62 244,72 Q276,86 270,160 L262,160 Q256,118 236,110 Q206,104 180,114 Q152,124 140,160 Z" fill="#1E1612" stroke="#26262B" stroke-width="4" stroke-linejoin="round" /><path d="M150,112 Q166,84 204,76 M176,112 Q192,88 230,80 M206,110 Q222,92 252,92" stroke="#43352C" stroke-width="3" fill="none" stroke-linecap="round"/></g>
 </svg>

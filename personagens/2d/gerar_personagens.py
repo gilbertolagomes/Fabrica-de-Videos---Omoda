@@ -239,16 +239,20 @@ def gilberto():
     p.append(f'<path d="M{CX - 108},578 L{CX + 108},578" stroke="#2A2A2A" stroke-width="10"/>')
     p += arms(c)
     beard = "#1B1714"
-    # volume da barba abaixo do queixo (a cabeça cobre a parte de cima)
-    p.append(f'<ellipse cx="{CX}" cy="{HEAD_Y + 90}" rx="38" ry="20" fill="{beard}" stroke="{INK}" stroke-width="{SW}"/>')
     p += head(c)
-    # barba: bochechas ralas + mandíbula cheia ligada às costeletas + cavanhaque
-    p.append(jaw_beard("gil-bochecha", 84, 86, 176, 4, 16, 26, beard, .09))
-    p.append(jaw_beard("gil-mandibula", 84, 86, 172, 8, 7, 18, beard))
-    p.append(f'<clipPath id="gil-queixo"><ellipse cx="{CX}" cy="{HEAD_Y}" rx="82" ry="84"/></clipPath>'
-             f'<path d="M{CX - 36},{HEAD_Y + 90} Q{CX - 40},{HEAD_Y + 76} {CX - 26},{HEAD_Y + 78} '
-             f'Q{CX},{HEAD_Y + 90} {CX + 26},{HEAD_Y + 78} Q{CX + 40},{HEAD_Y + 76} {CX + 36},{HEAD_Y + 90} '
-             f'L{CX + 36},{HEAD_Y + 100} L{CX - 36},{HEAD_Y + 100} Z" fill="{beard}" clip-path="url(#gil-queixo)"/>')
+    # barba rala nas bochechas (só sombra)
+    p.append(jaw_beard("gil-bochecha", 84, 86, 158, 22, 16, 22, beard, .10))
+    # barba: costeletas descendo pela mandíbula até o queixo, cheia no queixo,
+    # com volume um pouco abaixo do contorno do rosto (como na foto)
+    barba = (f"M{CX - 86},205 A87,114 0 0 0 {CX + 86},205 "
+             f"L{CX + 72},205 Q{CX + 70},244 {CX + 50},260 Q{CX + 38},268 {CX + 32},276 "
+             f"Q{CX},286 {CX - 32},276 Q{CX - 38},268 {CX - 50},260 Q{CX - 70},244 {CX - 72},205 Z")
+    p.append(f'<path d="{barba}" fill="{beard}"/>')
+    # contorno só por fora (sem "tira" desenhada no rosto)
+    p.append(f'<path d="M{CX - 86},205 A87,114 0 0 0 {CX + 86},205" fill="none" stroke="{INK}" stroke-width="{SW}"/>')
+    # borda interna suave, com aspecto de pelo
+    p.append(f'<path d="M{CX + 72},208 Q{CX + 70},244 {CX + 50},260 M{CX - 72},208 Q{CX - 70},244 {CX - 50},260" '
+             f'fill="none" stroke="{beard}" stroke-width="6" stroke-linecap="round" opacity=".45"/>')
     p += nose_mouth(c)
     # bigode cheio por cima da boca, ligando ao cavanhaque
     p.append(shape(f"M{CX - 42},{HEAD_Y + 70} Q{CX - 26},{HEAD_Y + 44} {CX},{HEAD_Y + 52} "
@@ -294,6 +298,7 @@ def pedro():
     p.append(f'<circle cx="{CX + 118}" cy="520" r="21" fill="{c["skin"]}" stroke="{INK}" stroke-width="{SW}"/>')
     # graxa no antebraço
     p.append(f'<ellipse cx="{CX - 112}" cy="500" rx="9" ry="4" fill="#2B2B2B" opacity=".35"/>')
+    inicio_cabeca = len(p)
     p += head(c)
     beard = "#1E1612"
     # barba fina: contorno da mandíbula (chin strap) + cavanhaque fino
@@ -315,6 +320,8 @@ def pedro():
                    f"Q{CX + 6},104 {CX - 20},114 Q{CX - 48},124 {CX - 60},160 Z", "#1E1612"))
     p.append(f'<path d="M{CX - 50},112 Q{CX - 34},84 {CX + 4},76 M{CX - 24},112 Q{CX - 8},88 {CX + 30},80 '
              f'M{CX + 6},110 Q{CX + 22},92 {CX + 52},92" stroke="#43352C" stroke-width="3" fill="none" stroke-linecap="round"/>')
+    # cabeça um pouco menor, escalada a partir do pescoço
+    p[inicio_cabeca:] = [f'<g transform="translate({CX} 268) scale(.85) translate({-CX} -268)">' + "".join(p[inicio_cabeca:]) + "</g>"]
     return svg("Pedro — mecânico", p)
 
 
