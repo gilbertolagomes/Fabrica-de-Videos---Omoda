@@ -1,19 +1,21 @@
 # Pedro — o mecânico
 
+> Baseado em foto real (`referencias/pedro-foto-original.jpg`, fica só neste computador, fora do GitHub). Anexe como referência nas ferramentas de IA.
+
 ## Perfil
 - **Idade:** 32 anos
 - **Função nos vídeos:** especialista técnico da oficina. Explica motor, manutenção, revisão, garantia, peças e tecnologia do carro de um jeito simples. É quem "prova" que o carro é bom por dentro.
-- **Personalidade:** calmo, sério no trabalho mas com humor seco, muito didático. Passa confiança pelo conhecimento.
+- **Personalidade:** sorridente, tranquilo e muito didático. Passa confiança pelo conhecimento.
 - **Voz / jeito de falar:** fala pausada, usa comparações do dia a dia ("é como se fosse…"). Bordão sugerido: *"Deixa que eu te mostro por dentro."*
 
 ## Aparência (fixa)
-- Homem brasileiro, pele parda/morena média
-- Rosto anguloso, queixo marcado
-- Cabelo castanho-escuro raspado na máquina (curtinho, estilo buzz cut)
-- Barba por fazer bem aparada (2–3 dias)
-- Olhos castanhos
-- Corpo atlético e forte, braços definidos
-- Pequena cicatriz na sobrancelha esquerda (marca registrada visual)
+- Homem brasileiro, pele morena média com tom quente
+- Rosto fino e alongado, queixo definido
+- Cabelo preto/castanho-escuro com volume, topete penteado para cima e para trás, laterais curtas
+- Barba fina: contorno da mandíbula (estilo "chin strap") + cavanhaque fino; bigode fino e ralo
+- Olhos castanho-escuros que "fecham" ao sorrir
+- Sorriso largo mostrando os dentes
+- Corpo magro
 
 ## Figurino padrão
 - Macacão de mecânico cinza-chumbo com as mangas amarradas na cintura
@@ -24,8 +26,8 @@
 
 ## Prompt de imagem (EN)
 ```
-Photorealistic portrait of a 32-year-old Brazilian mechanic, medium brown skin, angular face with a defined jawline, dark brown buzz-cut hair, neatly trimmed 3-day stubble, brown eyes, small scar on the left eyebrow, athletic muscular build, wearing a charcoal-grey mechanic coverall with the sleeves tied around the waist over a black t-shirt, black work gloves, red shop rag hanging from back pocket, light grease marks on forearms, standing in a clean modern car service workshop with a car on a lift behind him, bright workshop lighting, cinematic, 4k
+Photorealistic portrait of a 32-year-old Brazilian mechanic, warm medium-tan skin, slim long face with a defined chin, voluminous dark hair styled up and back with short sides, thin chin-strap beard along the jawline with a thin goatee and a light thin mustache, dark brown eyes, wide toothy smile, slim build, wearing a charcoal-grey mechanic coverall with the sleeves tied around the waist over a black t-shirt, black work gloves, red shop rag hanging from back pocket, light grease marks on forearms, standing in a clean modern car service workshop with a car on a lift behind him, bright workshop lighting, cinematic, 4k
 ```
 
 ## Âncoras de consistência
-**"buzz-cut hair", "scar on left eyebrow", "charcoal coverall tied at waist", "black t-shirt", "red shop rag"**.
+**"voluminous swept-back dark hair", "thin chin-strap beard", "wide toothy smile", "charcoal coverall tied at waist", "black t-shirt", "red shop rag"**.

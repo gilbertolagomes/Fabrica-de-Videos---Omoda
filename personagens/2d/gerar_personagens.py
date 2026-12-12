@@ -191,6 +191,18 @@ def nose_mouth(c):
     return p
 
 
+def jaw_beard(cid, rx, ry, a0, a1, inset, width, color, opacity=1):
+    """Barba que acompanha a mandíbula: arco grosso preso (clip) ao contorno do rosto.
+    a0/a1 = ângulos (graus) do início/fim do arco; 90° = queixo."""
+    import math
+    r_x, r_y = rx - inset, ry - inset
+    x0, y0 = CX + r_x * math.cos(math.radians(a0)), HEAD_Y + r_y * math.sin(math.radians(a0))
+    x1, y1 = CX + r_x * math.cos(math.radians(a1)), HEAD_Y + r_y * math.sin(math.radians(a1))
+    return (f'<clipPath id="{cid}"><ellipse cx="{CX}" cy="{HEAD_Y}" rx="{rx - 2}" ry="{ry - 2}"/></clipPath>'
+            f'<path d="M{x0:.1f},{y0:.1f} A{r_x},{r_y} 0 0 0 {x1:.1f},{y1:.1f}" fill="none" stroke="{color}" '
+            f'stroke-width="{width}" stroke-linecap="round" clip-path="url(#{cid})" opacity="{opacity}"/>')
+
+
 def svg(name, layers, bg=None):
     body_ = "\n  ".join(layers)
     bg_ = f'<rect width="400" height="960" fill="{bg}"/>' if bg else ""
@@ -210,10 +222,10 @@ def badge(x, y, color="#1E1E24", label=None):
 
 # =================================================================== ELENCO
 def gilberto():
-    c = dict(skin="#C98B62", shirt="#F7F7F3", sleeve_color="#F7F7F3", pants="#2F3D5C",
+    c = dict(skin="#E0AA84", shirt="#F7F7F3", sleeve_color="#F7F7F3", pants="#2F3D5C",
              shoes="#FFFFFF", shoe_sole="#D9D9D9", shoulder=112, waist=100, hip=74,
              eye="#3B2416", brow="#17130F", brow_w=9, squint=True, mouth="big",
-             head_rx=84, head_ry=86, blush="#D9785A")
+             head_rx=84, head_ry=86, blush="#E48C70")
     p, _ = body(c)
     # gola polo + carcela + botões
     p.append(shape(f"M{CX - 34},298 L{CX - 2},336 L{CX - 22},350 L{CX - 46},306 Z", "#FFFFFF"))
@@ -226,16 +238,17 @@ def gilberto():
     p.append(f'<path d="M{CX - 18},300 Q{CX},330 {CX + 18},300" stroke="#D4A62A" stroke-width="3" fill="none"/>')
     p.append(f'<path d="M{CX - 108},578 L{CX + 108},578" stroke="#2A2A2A" stroke-width="10"/>')
     p += arms(c)
+    beard = "#1B1714"
+    # volume da barba abaixo do queixo (a cabeça cobre a parte de cima)
+    p.append(f'<ellipse cx="{CX}" cy="{HEAD_Y + 90}" rx="38" ry="20" fill="{beard}" stroke="{INK}" stroke-width="{SW}"/>')
     p += head(c)
-    # barba (contorno da mandíbula + cavanhaque)
-    # sombra rala nas bochechas
-    p.append(f'<clipPath id="rosto-gil"><ellipse cx="{CX}" cy="{HEAD_Y}" rx="82" ry="84"/></clipPath>'
-             f'<g clip-path="url(#rosto-gil)" fill="#1B1714" opacity=".22">'
-             f'<path d="M{CX - 90},206 L{CX - 72},206 Q{CX - 66},236 {CX - 46},246 L{CX - 40},300 L{CX - 90},300 Z"/>'
-             f'<path d="M{CX + 90},206 L{CX + 72},206 Q{CX + 66},236 {CX + 46},246 L{CX + 40},300 L{CX + 90},300 Z"/></g>')
-    # barba no queixo/mandíbula (cavanhaque cheio)
-    p.append(shape(f"M{CX - 62},258 Q{CX - 40},298 {CX},300 Q{CX + 40},298 {CX + 62},258 "
-                   f"Q{CX + 44},276 {CX + 30},268 Q{CX},290 {CX - 30},268 Q{CX - 44},276 {CX - 62},258 Z", "#1B1714"))
+    # barba: bochechas ralas + mandíbula cheia ligada às costeletas + cavanhaque
+    p.append(jaw_beard("gil-bochecha", 84, 86, 176, 4, 16, 26, beard, .09))
+    p.append(jaw_beard("gil-mandibula", 84, 86, 172, 8, 7, 18, beard))
+    p.append(f'<clipPath id="gil-queixo"><ellipse cx="{CX}" cy="{HEAD_Y}" rx="82" ry="84"/></clipPath>'
+             f'<path d="M{CX - 36},{HEAD_Y + 90} Q{CX - 40},{HEAD_Y + 76} {CX - 26},{HEAD_Y + 78} '
+             f'Q{CX},{HEAD_Y + 90} {CX + 26},{HEAD_Y + 78} Q{CX + 40},{HEAD_Y + 76} {CX + 36},{HEAD_Y + 90} '
+             f'L{CX + 36},{HEAD_Y + 100} L{CX - 36},{HEAD_Y + 100} Z" fill="{beard}" clip-path="url(#gil-queixo)"/>')
     p += nose_mouth(c)
     # bigode cheio por cima da boca, ligando ao cavanhaque
     p.append(shape(f"M{CX - 42},{HEAD_Y + 70} Q{CX - 26},{HEAD_Y + 44} {CX},{HEAD_Y + 52} "
@@ -257,11 +270,10 @@ def gilberto():
 
 
 def pedro():
-    c = dict(skin="#A56E4A", shirt="#232326", sleeve_color="#232326", pants="#4B5059",
-             shoes="#2B2622", shoe_sole="#141414", shoulder=110, waist=92, hip=72,
-             eye="#3A2416", brow="#2A1D15", brow_w=8, mouth="smirk", brow_scar=True,
-             head_path=(f"M{CX - 76},180 Q{CX - 78},104 {CX},102 Q{CX + 78},104 {CX + 76},180 "
-                        f"Q{CX + 74},242 {CX + 44},268 Q{CX},286 {CX - 44},268 Q{CX - 74},242 {CX - 76},180 Z"))
+    c = dict(skin="#C48A62", shirt="#232326", sleeve_color="#232326", pants="#4B5059",
+             shoes="#2B2622", shoe_sole="#141414", shoulder=102, waist=86, hip=68, leg_w=50,
+             eye="#2E1B10", brow="#1E1612", brow_w=6, mouth="big", squint=True,
+             head_rx=70, head_ry=90, blush="#D98068")
     p, _ = body(c)
     # macacão: parte de baixo + mangas amarradas na cintura
     p.append(f'<path d="M{CX - 96},560 L{CX + 96},560 L{CX + 96},600 L{CX - 96},600 Z" fill="#4B5059" '
@@ -283,18 +295,26 @@ def pedro():
     # graxa no antebraço
     p.append(f'<ellipse cx="{CX - 112}" cy="500" rx="9" ry="4" fill="#2B2B2B" opacity=".35"/>')
     p += head(c)
-    # barba por fazer
-    p.append(f'<path d="M{CX - 72},200 Q{CX - 70},246 {CX - 44},266 Q{CX},284 {CX + 44},266 Q{CX + 70},246 {CX + 72},200 '
-             f'Q{CX + 60},244 {CX},250 Q{CX - 60},244 {CX - 72},200 Z" fill="#2A1D15" opacity=".28"/>')
-    p.append(f'<path d="M{CX - 30},{HEAD_Y + 58} Q{CX},{HEAD_Y + 50} {CX + 30},{HEAD_Y + 58}" stroke="#2A1D15" '
-             f'stroke-width="7" opacity=".3" fill="none" stroke-linecap="round"/>')
+    beard = "#1E1612"
+    # barba fina: contorno da mandíbula (chin strap) + cavanhaque fino
+    p.append(jaw_beard("pedro-mandibula", 70, 90, 150, 30, 5, 9, beard, .9))
+    p.append(f'<clipPath id="pedro-queixo"><ellipse cx="{CX}" cy="{HEAD_Y}" rx="68" ry="88"/></clipPath>'
+             f'<path d="M{CX - 16},{HEAD_Y + 100} L{CX - 14},{HEAD_Y + 80} Q{CX},{HEAD_Y + 86} {CX + 14},{HEAD_Y + 80} '
+             f'L{CX + 16},{HEAD_Y + 100} Z" fill="{beard}" clip-path="url(#pedro-queixo)"/>')
     p += nose_mouth(c)
+    # bigode fino e ralo
+    p.append(f'<path d="M{CX - 28},{HEAD_Y + 62} Q{CX},{HEAD_Y + 52} {CX + 28},{HEAD_Y + 62}" stroke="{beard}" '
+             f'stroke-width="5" opacity=".75" fill="none" stroke-linecap="round"/>')
     p += eyes(c)
     p += brows(c)
-    # buzz cut
-    p.append(f'<path d="M{CX - 76},176 Q{CX - 80},100 {CX},98 Q{CX + 80},100 {CX + 76},176 '
-             f'Q{CX + 70},132 {CX + 40},124 Q{CX},118 {CX - 40},124 Q{CX - 70},132 {CX - 76},176 Z" '
-             f'fill="#2E211A" opacity=".85"/>')
+    # cabelo: laterais curtas + topete volumoso penteado para cima e para trás
+    for s in (-1, 1):
+        p.append(f'<path d="M{CX + s * 70},186 Q{CX + s * 74},140 {CX + s * 56},116 L{CX + s * 58},186 Z" fill="#3A2C24"/>')
+    p.append(shape(f"M{CX - 68},160 Q{CX - 78},96 {CX - 36},78 Q{CX + 4},62 {CX + 44},72 "
+                   f"Q{CX + 76},86 {CX + 70},160 L{CX + 62},160 Q{CX + 56},118 {CX + 36},110 "
+                   f"Q{CX + 6},104 {CX - 20},114 Q{CX - 48},124 {CX - 60},160 Z", "#1E1612"))
+    p.append(f'<path d="M{CX - 50},112 Q{CX - 34},84 {CX + 4},76 M{CX - 24},112 Q{CX - 8},88 {CX + 30},80 '
+             f'M{CX + 6},110 Q{CX + 22},92 {CX + 52},92" stroke="#43352C" stroke-width="3" fill="none" stroke-linecap="round"/>')
     return svg("Pedro — mecânico", p)
 
 

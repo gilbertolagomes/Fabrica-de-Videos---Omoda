@@ -10,12 +10,12 @@
 - **Voz / jeito de falar:** português brasileiro informal, ritmo animado, frases curtas, olha direto para a câmera.
 
 ## Aparência (fixa — não mudar entre vídeos)
-- Homem brasileiro, pele morena clara com tom quente
+- Homem brasileiro, pele clara-morena (tom pêssego/bronzeado claro)
 - Rosto largo e arredondado, maçãs do rosto cheias
 - Cabelo preto, curto, com laterais mais baixas e topo um pouco mais comprido penteado para o lado
 - Sobrancelhas pretas, grossas e marcadas
 - Olhos castanho-escuros, levemente amendoados, que "fecham" um pouco quando sorri
-- Bigode preto cheio + cavanhaque/barba no queixo e na mandíbula; bochechas com barba curta e rala
+- Barba preta: bigode cheio ligado ao cavanhaque, queixo bem preenchido e barba contornando toda a mandíbula até as costeletas; bochechas com barba curta e rala
 - Sorriso largo mostrando os dentes
 - Porte robusto / corpo encorpado
 - Correntinha dourada fina no pescoço
@@ -27,7 +27,7 @@
 
 ## Prompt de imagem (EN — cole na ferramenta de IA)
 ```
-Photorealistic portrait of a 31-year-old Brazilian man, warm light-brown/tan skin, broad round face with full cheeks, short black hair with lower faded sides and slightly longer top swept to one side, thick bold black eyebrows, dark brown almond eyes that squint when smiling, full black mustache connected to a goatee and short beard along the jawline, sparse short stubble on cheeks, wide friendly toothy smile, stocky build, wearing a white polo shirt with an embroidered logo on the chest, thin gold chain necklace, standing in a modern car dealership showroom, soft natural lighting, 50mm lens, shallow depth of field, cinematic, 4k
+Photorealistic portrait of a 31-year-old Brazilian man, light warm tan skin, broad round face with full cheeks, short black hair with lower faded sides and slightly longer top swept to one side, thick bold black eyebrows, dark brown almond eyes that squint when smiling, full black mustache connected to a full goatee, dense black beard following the whole jawline up to the sideburns, sparse short stubble on cheeks, wide friendly toothy smile, stocky build, wearing a white polo shirt with an embroidered logo on the chest, thin gold chain necklace, standing in a modern car dealership showroom, soft natural lighting, 50mm lens, shallow depth of field, cinematic, 4k
 ```
 
 ## Âncoras de consistência
