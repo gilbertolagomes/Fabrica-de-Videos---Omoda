@@ -8,9 +8,11 @@ Todos usam o mesmo "esqueleto" (cabeça, tronco, braços, pernas) para que o
 elenco tenha proporções e traço consistentes. Cada personagem muda cores,
 cabelo, barba, roupas e acessórios.
 """
+import sys
 from pathlib import Path
 
 OUT = Path(__file__).parent
+sys.path.insert(0, str(OUT))
 INK = "#26262B"          # cor do contorno
 SW = 4                    # espessura do contorno
 CX = 200                  # centro horizontal
@@ -220,91 +222,11 @@ def badge(x, y, color="#1E1E24", label=None):
     return s
 
 
-def cabeca_gilberto(skin):
-    """Rosto do Gilberto desenhado sob medida a partir da foto de referência:
-    rosto largo, cabelo curto penteado de lado, sobrancelhas grossas e retas,
-    nariz largo, bigode cheio, barba no contorno da mandíbula e queixo cheio."""
-    hair, beard, dark = "#17130F", "#1B1714", darker(skin, .86)
-    k = []
-    # orelhas
-    for x in (121, 279):
-        k.append(f'<ellipse cx="{x}" cy="206" rx="13" ry="21" fill="{skin}" stroke="{INK}" stroke-width="{SW}"/>')
-        k.append(f'<path d="M{x + (4 if x < 200 else -4)},198 q{-5 if x < 200 else 5},8 0,16" stroke="{dark}" stroke-width="3" fill="none"/>')
-    # rosto: largo nas maçãs, mandíbula arredondada
-    rosto = "M122,182 Q120,102 200,98 Q280,102 278,182 Q280,238 262,264 Q236,294 200,296 Q164,294 138,264 Q120,238 122,182 Z"
-    k.append(f'<path d="{rosto}" fill="{skin}" stroke="{INK}" stroke-width="{SW}"/>')
-    # bochechas: barba rala (sombra suave) e leve rubor
-    k.append(f'<clipPath id="gil-rosto"><path d="{rosto}"/></clipPath>')
-    k.append(f'<g clip-path="url(#gil-rosto)"><path d="M118,214 Q126,262 160,276 L240,276 Q274,262 282,214 '
-             f'L282,300 L118,300 Z" fill="{beard}" opacity=".12"/></g>')
-    for x in (152, 248):
-        k.append(f'<ellipse cx="{x}" cy="236" rx="14" ry="8" fill="#E8866A" opacity=".35"/>')
-    # barba: costeletas → mandíbula → queixo cheio (passa um pouco do contorno, dá volume)
-    barba = ("M122,206 Q121,258 144,280 Q168,308 200,310 Q232,308 256,280 Q279,258 278,206 "
-             "L270,208 Q268,248 252,262 Q242,270 236,272 Q228,290 214,292 Q200,288 186,292 "
-             "Q172,290 164,272 Q158,270 148,262 Q132,248 130,208 Z")
-    k.append(f'<path d="{barba}" fill="{beard}"/>')
-    k.append(f'<path d="M122,206 Q121,258 144,280 Q168,308 200,310 Q232,308 256,280 Q279,258 278,206" '
-             f'fill="none" stroke="{INK}" stroke-width="{SW}"/>')
-    # linhas do sorriso
-    k.append(f'<path d="M166,232 Q156,246 160,260 M234,232 Q244,246 240,260" stroke="{dark}" stroke-width="3" '
-             f'fill="none" stroke-linecap="round"/>')
-    # boca aberta sorrindo (dentes de cima aparecendo)
-    k.append(f'<path d="M166,263 Q200,304 234,263 Q200,272 166,263 Z" fill="#7A2626" stroke="{INK}" stroke-width="3"/>')
-    k.append(f'<path d="M171,265 Q200,273 229,265 L226,276 Q200,283 174,276 Z" fill="#FFFFFF"/>')
-    # bigode cheio, ligado à barba nos cantos da boca
-    k.append(f'<path d="M160,262 Q172,246 200,250 Q228,246 240,262 Q222,257 200,259 '
-             f'Q178,257 160,262 Z" fill="{beard}" stroke="{INK}" stroke-width="2.5"/>')
-    k.append(f'<path d="M161,263 L160,274 M239,263 L240,274" stroke="{beard}" stroke-width="6" stroke-linecap="round"/>')
-    # nariz largo
-    k.append(f'<path d="M198,204 Q195,222 190,234" stroke="{dark}" stroke-width="3" fill="none" stroke-linecap="round"/>')
-    k.append(f'<path d="M186,236 Q176,246 188,251 Q200,256 212,251 Q224,246 214,236" stroke="{INK}" stroke-width="3" '
-             f'fill="none" stroke-linecap="round"/>')
-    for x in (193, 207):
-        k.append(f'<ellipse cx="{x}" cy="248" rx="3.5" ry="2.2" fill="#5A3020"/>')
-    # olhos sorrindo (amendoados)
-    for i, x in enumerate((170, 230)):
-        olho = f"M{x - 14},196 Q{x},184 {x + 14},195 Q{x},203 {x - 14},196 Z"
-        k.append(f'<clipPath id="gil-olho{i}"><path d="{olho}"/></clipPath>')
-        k.append(f'<path d="{olho}" fill="#FFFFFF"/>')
-        k.append(f'<g clip-path="url(#gil-olho{i})"><circle cx="{x}" cy="194" r="7.5" fill="#3B2416"/>'
-                 f'<circle cx="{x}" cy="194" r="3.5" fill="#111"/><circle cx="{x + 2.5}" cy="191.5" r="2" fill="#FFF"/></g>')
-        k.append(f'<path d="M{x - 15},197 Q{x},182 {x + 15},195" stroke="{INK}" stroke-width="3.5" fill="none" stroke-linecap="round"/>')
-        k.append(f'<path d="M{x - 11},200 Q{x},205 {x + 11},199" stroke="{dark}" stroke-width="2.5" fill="none" stroke-linecap="round"/>')
-    # sobrancelhas grossas, quase retas
-    k.append(f'<path d="M148,176 Q166,165 190,170 L189,179 Q168,175 150,184 Z" fill="{hair}"/>')
-    k.append(f'<path d="M252,176 Q234,165 210,170 L211,179 Q232,175 250,184 Z" fill="{hair}"/>')
-    # cabelo: laterais curtas (degradê) + topo curto penteado de lado
-    for pts in ("M122,184 Q118,132 140,118 L136,184 Z", "M278,184 Q282,132 260,118 L264,184 Z"):
-        k.append(f'<path d="{pts}" fill="#3A322C"/>')
-    k.append(f'<path d="M122,184 L131,184 L131,212 L123,210 Z M278,184 L269,184 L269,212 L277,210 Z" fill="{beard}"/>')
-    k.append(f'<path d="M124,170 Q110,96 196,86 Q286,84 277,172 Q274,148 262,136 Q240,120 204,122 '
-             f'Q176,122 156,126 Q138,134 132,150 Q128,160 124,170 Z" fill="{hair}" stroke="{INK}" stroke-width="{SW}"/>')
-    k.append(f'<path d="M148,112 Q188,94 244,104 M162,124 Q200,108 252,118 M140,132 Q150,116 172,110" '
-             f'stroke="#40372F" stroke-width="3" fill="none" stroke-linecap="round"/>')
-    return k
-
-
 # =================================================================== ELENCO
 def gilberto():
-    c = dict(skin="#E0AA84", shirt="#F7F7F3", sleeve_color="#F7F7F3", pants="#2F3D5C",
-             shoes="#FFFFFF", shoe_sole="#D9D9D9", shoulder=112, waist=100, hip=74,
-             eye="#3B2416", brow="#17130F", brow_w=9, squint=True, mouth="big",
-             head_rx=84, head_ry=86, blush="#E48C70")
-    p, _ = body(c)
-    # gola polo + carcela + botões
-    p.append(shape(f"M{CX - 34},298 L{CX - 2},336 L{CX - 22},350 L{CX - 46},306 Z", "#FFFFFF"))
-    p.append(shape(f"M{CX + 34},298 L{CX + 2},336 L{CX + 22},350 L{CX + 46},306 Z", "#FFFFFF"))
-    p.append(f'<path d="M{CX},336 L{CX},392" stroke="{INK}" stroke-width="3"/>')
-    for y in (352, 374):
-        p.append(f'<circle cx="{CX + 6}" cy="{y}" r="3" fill="#BBB"/>')
-    p.append(badge(CX + 58, 360, "#1E1E24"))
-    # correntinha
-    p.append(f'<path d="M{CX - 18},300 Q{CX},330 {CX + 18},300" stroke="#D4A62A" stroke-width="3" fill="none"/>')
-    p.append(f'<path d="M{CX - 108},578 L{CX + 108},578" stroke="#2A2A2A" stroke-width="10"/>')
-    p += arms(c)
-    p += cabeca_gilberto(c["skin"])
-    return svg("Gilberto — apresentador", p)
+    """Gilberto tem desenho próprio e mais detalhado: ver gilberto.py."""
+    import gilberto as g
+    return g.svg()
 
 
 def pedro():

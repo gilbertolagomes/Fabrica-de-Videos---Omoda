@@ -1,6 +1,8 @@
 # Gilberto — o apresentador
 
 > Personagem principal, baseado na foto real: `referencias/gilberto-foto-original.jpg`.
+> **Versão 2D oficial:** [2d/gilberto/](2d/gilberto/) (corpo inteiro, busto e bocas para animação). Veja o [guia 2D](2d/README.md).
+>
 > Em ferramentas que aceitam imagem de referência (image-to-video, "character reference", "face reference"), **sempre anexe essa foto** junto com o prompt.
 
 ## Perfil
