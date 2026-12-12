@@ -1,0 +1,5 @@
+# Fotos reais de referência (não publicar)
+personagens/referencias/*-foto-original.*
+
+# macOS
+.DS_Store
