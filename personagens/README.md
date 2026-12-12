@@ -1,4 +1,8 @@
-# Elenco — Fábrica de Vídeos Omoda
+# Elenco — Fábrica de Vídeos OMODA & JAECOO
+
+> **Versão 2D oficial** (para os vídeos educativos): veja [2d/](2d/README.md). Lá estão SVG, PNG transparente e a folha do elenco.
+
+![Elenco 2D](2d/folha-do-elenco.png)
 
 | # | Personagem | Idade | Papel | Ficha |
 |---|---|---|---|---|
